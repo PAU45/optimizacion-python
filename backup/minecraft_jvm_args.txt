@@ -1,0 +1,36 @@
+# JVM ARGS RECOMENDADOS PARA MINECRAFT (Java Edition)
+# PC: i3 4ta Gen + 8GB RAM + Intel HD
+# Java: 17 o 21 (recomendado por Mojang)
+
+# Memoria (ajusta según mods)
+# Sin mods: 2G-3G; Con mods ligeros: 4G
+-Xms2G
+-Xmx4G
+
+# Garbage Collector: G1GC (estable y rápido)
+-XX:+UseG1GC
+-XX:G1NewSizePercent=20
+-XX:G1MaxNewSizePercent=40
+-XX:G1HeapRegionSize=8M
+-XX:+UnlockExperimentalVMOptions
+-XX:+ParallelRefProcEnabled
+-XX:+AlwaysPreTouch
+
+# Pausas y rendimiento
+-XX:MaxGCPauseMillis=100
+-XX:+PerfDisableSharedMem
+-XX:+UnlockDiagnosticVMOptions
+-XX:+UseStringDeduplication
+
+# Evitar problemas de compatibilidad
+-Dsun.rmi.dgc.server.gcInterval=2147483646
+-Dsun.rmi.dgc.client.gcInterval=2147483646
+
+# Aceleración OpenGL (si la tienes)
+-Dorg.lwjgl.opengl.Display.allowSoftwareOpenGL=true
+
+# NOTAS:
+# 1) Coloca estas opciones en: Minecraft Launcher > Instalaciones > Editar > Más opciones > Argumentos JVM
+# 2) No uses más de -Xmx4G con 8GB de RAM (deja RAM para Windows)
+# 3) Si te da error, prueba quitando las líneas UnlockExperimental/Diagnostic
+# 4) Con Intel HD, juega a 1280x720; activa VSync OFF en el juego
